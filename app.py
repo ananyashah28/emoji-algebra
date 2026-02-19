@@ -69,14 +69,14 @@ def generate_system_of_equations(emoji_mapping, difficulty):
         
         # Line 1: Double emoji_a to reveal its value
         result1 = emoji_mapping[emoji_a] + emoji_mapping[emoji_a]
-        equations.append("{} + {} = {}".format(emoji_a, emoji_a, result1))
+        equations.append(f"{emoji_a} + {emoji_a} = {result1}")
         
         # Line 2: Use emoji_a (now known) with emoji_b to reveal emoji_b
         result2 = emoji_mapping[emoji_b] + emoji_mapping[emoji_a]
-        equations.append("{} + {} = {}".format(emoji_b, emoji_a, result2))
+        equations.append(f"{emoji_b} + {emoji_a} = {result2}")
         
         # Question: Ask for emoji_b (which appears in line 2)
-        question = "{} = ?".format(emoji_b)
+        question = f"{emoji_b} = ?"
         solution = emoji_mapping[emoji_b]
     
     elif difficulty == "medium":
@@ -90,22 +90,22 @@ def generate_system_of_equations(emoji_mapping, difficulty):
         
         # Line 1: Double emoji_a
         result1 = emoji_mapping[emoji_a] + emoji_mapping[emoji_a]
-        equations.append("{} + {} = {}".format(emoji_a, emoji_a, result1))
+        equations.append(f"{emoji_a} + {emoji_a} = {result1}")
         
         # Line 2: Use emoji_a with emoji_b (subtraction or addition)
         if emoji_mapping[emoji_b] >= emoji_mapping[emoji_a]:
             result2 = emoji_mapping[emoji_b] - emoji_mapping[emoji_a]
-            equations.append("{} - {} = {}".format(emoji_b, emoji_a, result2))
+            equations.append(f"{emoji_b} - {emoji_a} = {result2}")
         else:
             result2 = emoji_mapping[emoji_b] + emoji_mapping[emoji_a]
-            equations.append("{} + {} = {}".format(emoji_b, emoji_a, result2))
+            equations.append(f"{emoji_b} + {emoji_a} = {result2}")
         
         # Line 3: Use emoji_b (now known from line 2) with emoji_c
         result3 = emoji_mapping[emoji_c] + emoji_mapping[emoji_b]
-        equations.append("{} + {} = {}".format(emoji_c, emoji_b, result3))
+        equations.append(f"{emoji_c} + {emoji_b} = {result3}")
         
         # Question: Ask for emoji_c (which only appears in line 3)
-        question = "{} = ?".format(emoji_c)
+        question = f"{emoji_c} = ?"
         solution = emoji_mapping[emoji_c]
     
     else:  # hard
@@ -120,30 +120,30 @@ def generate_system_of_equations(emoji_mapping, difficulty):
         
         # Line 1: Double emoji_a
         result1 = emoji_mapping[emoji_a] + emoji_mapping[emoji_a]
-        equations.append("{} + {} = {}".format(emoji_a, emoji_a, result1))
+        equations.append(f"{emoji_a} + {emoji_a} = {result1}")
         
         # Line 2: Multiply emoji_b by 2 (if small enough) or use addition
         if emoji_mapping[emoji_b] <= 5:
             result2 = emoji_mapping[emoji_b] * 2
-            equations.append("{} × 2 = {}".format(emoji_b, result2))
+            equations.append(f"{emoji_b} × 2 = {result2}")
         else:
             result2 = emoji_mapping[emoji_b] + emoji_mapping[emoji_b]
-            equations.append("{} + {} = {}".format(emoji_b, emoji_b, result2))
+            equations.append(f"{emoji_b} + {emoji_b} = {result2}")
         
         # Line 3: Use emoji_a (from line 1) with emoji_c
         if emoji_mapping[emoji_c] >= emoji_mapping[emoji_a]:
             result3 = emoji_mapping[emoji_c] - emoji_mapping[emoji_a]
-            equations.append("{} - {} = {}".format(emoji_c, emoji_a, result3))
+            equations.append(f"{emoji_c} - {emoji_a} = {result3}")
         else:
             result3 = emoji_mapping[emoji_c] + emoji_mapping[emoji_a]
-            equations.append("{} + {} = {}".format(emoji_c, emoji_a, result3))
+            equations.append(f"{emoji_c} + {emoji_a} = {result3}")
         
         # Line 4: Use emoji_c (from line 3) with emoji_d
         result4 = emoji_mapping[emoji_d] + emoji_mapping[emoji_c]
-        equations.append("{} + {} = {}".format(emoji_d, emoji_c, result4))
+        equations.append(f"{emoji_d} + {emoji_c} = {result4}")
         
         # Question: Ask for emoji_d (which only appears in line 4)
-        question = "{} = ?".format(emoji_d)
+        question = f"{emoji_d} = ?"
         solution = emoji_mapping[emoji_d]
     
     return equations, question, solution
@@ -175,7 +175,7 @@ def display_puzzle(puzzle):
     for equation in puzzle.equations:
         print(equation)
     print()
-    print("Question: {}".format(puzzle.question))
+    print(f"Question: {puzzle.question}")
     print("-" * 30)
 
 
@@ -191,7 +191,7 @@ def get_hint(puzzle):
             emoji = random.choice(known_emojis)
             value = puzzle.emoji_mapping[emoji]
             puzzle.hints_used += 1
-            return "Hint: {} = {}".format(emoji, value)
+            return f"Hint: {emoji} = {value}"
         else:
             puzzle.hints_used += 1
             return "Hint: Try working through the equations step by step"
@@ -203,7 +203,7 @@ def get_hint(puzzle):
             shown_emojis = random.sample(known_emojis, shown_count)
             hint_text = "Hint: "
             for emoji in shown_emojis:
-                hint_text += "{} = {}, ".format(emoji, puzzle.emoji_mapping[emoji])
+                hint_text += f"{emoji} = {puzzle.emoji_mapping[emoji]}, "
             puzzle.hints_used += 1
             return hint_text.rstrip(", ")
         else:
@@ -215,12 +215,12 @@ def get_hint(puzzle):
         if known_emojis:
             hint_text = "Hint: "
             for emoji in known_emojis:
-                hint_text += "{} = {}, ".format(emoji, puzzle.emoji_mapping[emoji])
+                hint_text += f"{emoji} = {puzzle.emoji_mapping[emoji]}, "
             puzzle.hints_used += 1
             return hint_text.rstrip(", ")
         else:
             puzzle.hints_used += 1
-            return "Hint: The answer is {}".format(puzzle.solution)
+            return f"Hint: The answer is {puzzle.solution}"
 
 
 def validate_solution(user_answer, correct_answer):
@@ -309,7 +309,7 @@ def play_puzzle(session, difficulty):
     session.current_puzzle = puzzle
     puzzle_start_time = time.time()
     
-    print("\nNew {} puzzle generated!".format(difficulty.upper()))
+    print(f"\nNew {difficulty.upper()} puzzle generated!")
     display_puzzle(puzzle)
     
     while True:
@@ -329,10 +329,10 @@ def play_puzzle(session, difficulty):
                 session.puzzles_solved += 1
                 
                 print("\n🎉 Correct! Well done!")
-                print("Answer: {}".format(puzzle.solution))
-                print("Time taken: {:.1f} seconds".format(time_taken))
-                print("Points earned: {}".format(score))
-                print("Total score: {}".format(session.score))
+                print(f"Answer: {puzzle.solution}")
+                print(f"Time taken: {time_taken:.1f} seconds")
+                print(f"Points earned: {score}")
+                print(f"Total score: {session.score}")
                 
                 # Ask if they want another puzzle
                 another = get_user_input("\nSolve another puzzle? (y/n): ").lower()
@@ -346,7 +346,7 @@ def play_puzzle(session, difficulty):
         elif choice == "2":
             # Get Hint
             hint = get_hint(puzzle)
-            print("\n💡 {}".format(hint))
+            print(f"\n💡 {hint}")
         
         elif choice == "3":
             # Show Puzzle Again
@@ -354,10 +354,10 @@ def play_puzzle(session, difficulty):
         
         elif choice == "4":
             # Give Up
-            print("\nThe correct answer was: {}".format(puzzle.solution))
+            print(f"\nThe correct answer was: {puzzle.solution}")
             print("\nAll emoji values:")
             for emoji, value in sorted(puzzle.emoji_mapping.items(), key=lambda x: x[1]):
-                print("{} = {}".format(emoji, value))
+                print(f"{emoji} = {value}")
             
             another = get_user_input("Try a new puzzle? (y/n): ").lower()
             if another.startswith('y'):
@@ -394,12 +394,12 @@ def main():
                 print("\n" + "=" * 30)
                 print("CURRENT STATISTICS")
                 print("=" * 30)
-                print("Total Score: {}".format(session.score))
-                print("Puzzles Solved: {}".format(session.puzzles_solved))
-                print("Session Time: {:.1f} minutes".format(total_time / 60))
+                print(f"Total Score: {session.score}")
+                print(f"Puzzles Solved: {session.puzzles_solved}")
+                print(f"Session Time: {total_time / 60:.1f} minutes")
                 if session.puzzles_solved > 0:
                     avg_score = session.score / session.puzzles_solved
-                    print("Average Score: {:.1f}".format(avg_score))
+                    print(f"Average Score: {avg_score:.1f}")
                 print("=" * 30)
         
         elif choice == "3":
@@ -430,8 +430,8 @@ def main():
             # Quit
             print("\nThanks for playing Emoji Algebra!")
             if session.puzzles_solved > 0:
-                print("Final Score: {}".format(session.score))
-                print("Puzzles Solved: {}".format(session.puzzles_solved))
+                print(f"Final Score: {session.score}")
+                print(f"Puzzles Solved: {session.puzzles_solved}")
             print("Goodbye! 👋")
             break
         
