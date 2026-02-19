@@ -1,6 +1,6 @@
 # Emoji Algebra Puzzle Game
 
-A mathematical puzzle game using emoji symbols to represent numbers and operations, implemented in Python 3.8 for the AWS Transform demo.
+A mathematical puzzle game using emoji symbols to represent numbers and operations, implemented in Python 3.12 for the AWS Transform demo.
 
 ## Overview
 
@@ -18,7 +18,7 @@ Emoji Algebra is a terminal-based puzzle game where players solve mathematical e
 ## Setup Instructions
 
 ### Prerequisites
-- Python 3.8 or higher
+- Python 3.12 or higher
 - Terminal with Unicode emoji support
 
 ### Installation
@@ -30,9 +30,9 @@ Emoji Algebra is a terminal-based puzzle game where players solve mathematical e
 
 2. Create a virtual environment:
    ```bash
-   uv python install 3.8 --force
-   uv venv --python 3.8 .venv38
-   source .venv38/bin/activate  # On Windows: .venv38\Scripts\activate
+   uv python install 3.12
+   uv venv --python 3.12 .venv312
+   source .venv312/bin/activate  # On Windows: .venv312\Scripts\activate
    ```
 
 3. Install dependencies:
@@ -146,8 +146,8 @@ Total score: 13
 
 ## Technical Details
 
-- **Language**: Python 3.8
-- **Dependencies**: pytest==6.2.5
+- **Language**: Python 3.12
+- **Dependencies**: pytest==8.0.0
 - **Architecture**: Single-file application (app.py)
 - **Emoji Sets**: Fruits, Animals, Objects (24 total emojis)
 - **Storage**: In-memory game state (no persistent storage)
