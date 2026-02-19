@@ -53,4 +53,4 @@ tests/test_models.py::TestGameSession::test_game_session_initialization PASSED [
 tests/test_models.py::TestGameSession::test_game_session_attributes_can_be_set PASSED [ 97%]
 tests/test_models.py::TestGameSession::test_game_session_score_accumulation PASSED [100%]
 
-============================== 48 passed in 0.19s ==============================
+============================== 48 passed in 0.08s ==============================

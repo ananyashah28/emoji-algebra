@@ -40,7 +40,7 @@ OBJECT_EMOJIS = ["⚽", "🏀", "🎾", "🏈", "🎱", "🎯", "🎲", "🎮"]
 ALL_EMOJIS = FRUIT_EMOJIS + ANIMAL_EMOJIS + OBJECT_EMOJIS
 
 
-def generate_emoji_mapping(num_emojis, difficulty):
+def generate_emoji_mapping(num_emojis: int, difficulty: str) -> dict[str, int]:
     """Generate a mapping of emojis to numbers (1-10 for all difficulties)."""
     selected_emojis = random.sample(ALL_EMOJIS, num_emojis)
     mapping = {}
@@ -54,7 +54,7 @@ def generate_emoji_mapping(num_emojis, difficulty):
     return mapping
 
 
-def generate_system_of_equations(emoji_mapping, difficulty):
+def generate_system_of_equations(emoji_mapping: dict[str, int], difficulty: str) -> tuple[list[str], str, int]:
     """Generate a sequential system of equations where each line builds on the previous."""
     emojis = list(emoji_mapping.keys())
     equations = []
@@ -149,7 +149,7 @@ def generate_system_of_equations(emoji_mapping, difficulty):
     return equations, question, solution
 
 
-def create_puzzle(difficulty="easy"):
+def create_puzzle(difficulty: str = "easy") -> Puzzle:
     """Create a new puzzle with the specified difficulty."""
     puzzle = Puzzle()
     puzzle.difficulty = difficulty
@@ -168,7 +168,7 @@ def create_puzzle(difficulty="easy"):
     return puzzle
 
 
-def display_puzzle(puzzle):
+def display_puzzle(puzzle: Puzzle) -> None:
     """Display the current puzzle equations and question."""
     print("\nPuzzle:")
     print("-" * 30)
@@ -179,7 +179,7 @@ def display_puzzle(puzzle):
     print("-" * 30)
 
 
-def get_hint(puzzle):
+def get_hint(puzzle: Puzzle) -> str:
     """Provide a hint for the current puzzle."""
     # Extract the unknown emoji from the question
     unknown_emoji = puzzle.question.split(" = ?")[0]
@@ -223,7 +223,7 @@ def get_hint(puzzle):
             return f"Hint: The answer is {puzzle.solution}"
 
 
-def validate_solution(user_answer, correct_answer):
+def validate_solution(user_answer: str, correct_answer: int) -> bool:
     """Validate if the user's answer is correct."""
     try:
         user_number = int(user_answer)
@@ -232,7 +232,7 @@ def validate_solution(user_answer, correct_answer):
         return False
 
 
-def calculate_score(puzzle, time_taken):
+def calculate_score(puzzle: Puzzle, time_taken: float) -> int:
     """Calculate score based on difficulty, hints used, and time taken."""
     base_score = {"easy": 10, "medium": 20, "hard": 30}[puzzle.difficulty]
     
@@ -253,7 +253,7 @@ def calculate_score(puzzle, time_taken):
     return final_score
 
 
-def display_main_menu():
+def display_main_menu() -> None:
     """Display the main menu options."""
     print("\n" + "=" * 40)
     print("EMOJI ALGEBRA PUZZLE GAME")
@@ -266,7 +266,7 @@ def display_main_menu():
     print("-" * 40)
 
 
-def display_puzzle_menu():
+def display_puzzle_menu() -> None:
     """Display the puzzle-solving menu options."""
     print("\nPuzzle Options:")
     print("1. Enter Answer")
@@ -276,7 +276,7 @@ def display_puzzle_menu():
     print("5. Return to Main Menu")
 
 
-def display_how_to_play():
+def display_how_to_play() -> None:
     """Display game instructions."""
     print("\n" + "=" * 50)
     print("HOW TO PLAY EMOJI ALGEBRA")
@@ -294,7 +294,7 @@ def display_how_to_play():
     print("=" * 50)
 
 
-def get_user_input(prompt):
+def get_user_input(prompt: str) -> str:
     """Get user input with error handling."""
     try:
         return input(prompt).strip()
@@ -303,7 +303,7 @@ def get_user_input(prompt):
         sys.exit(0)
 
 
-def play_puzzle(session, difficulty):
+def play_puzzle(session: GameSession, difficulty: str) -> None:
     """Main puzzle-playing loop."""
     puzzle = create_puzzle(difficulty)
     session.current_puzzle = puzzle
@@ -373,7 +373,7 @@ def play_puzzle(session, difficulty):
             print("Invalid choice. Please select 1-5.")
 
 
-def main():
+def main() -> None:
     """Main game loop."""
     session = GameSession()
     session.start_time = time.time()
